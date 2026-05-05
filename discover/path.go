@@ -19,8 +19,9 @@ var LibOllamaPath string = func() string {
 		return ""
 	}
 
-	if eval, err := filepath.EvalSymlinks(exe); err == nil {
-		exe = eval
+	exe, err = filepath.EvalSymlinks(exe)
+	if err != nil {
+		return ""
 	}
 
 	var libPath string
